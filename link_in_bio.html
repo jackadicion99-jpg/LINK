@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>صفحتي — Link-in-bio</title>
+  <style>
+    /* ---- إعدادات عامة ---- */
+    :root{--glass: rgba(255,255,255,0.06);--glass-2: rgba(255,255,255,0.08);--accent: linear-gradient(90deg,#ff8a00,#e52e71);} 
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;direction:rtl}
+
+    /* ---- خلفية متحركة بسيطة ---- */
+    .bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+    .bg::before{content:"";position:absolute;inset:-20% ;background:radial-gradient(circle at 10% 20%, rgba(229,46,113,0.12), transparent 10%), radial-gradient(circle at 90% 80%, rgba(255,138,0,0.12), transparent 15%);filter:blur(40px);animation:float 12s linear infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6%)}100%{transform:translateY(0)}}
+
+    .container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:100%;max-width:420px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(2,6,23,0.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.04)}
+
+    /* ---- ملف التعريف ---- */
+    .profile{display:flex;gap:14px;align-items:center}
+    .avatar{width:78px;height:78px;border-radius:18px;flex:0 0 78px;overflow:hidden;border:2px solid rgba(255,255,255,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{flex:1}
+    .name{font-size:18px;font-weight:700;margin:0;color:#fff}
+    .sub{font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px}
+
+    /* ---- الأزرار ---- */
+    .links{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+    .link{display:block;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:600;box-shadow:inset 0 -2px 0 rgba(0,0,0,0.12);background:var(--glass);border:1px solid rgba(255,255,255,0.03);color:#fff}
+    .link .label{display:flex;align-items:center;gap:10px}
+    .pill{font-size:12px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.85)}
+
+    /* ---- footer صغير ---- */
+    .footer{margin-top:14px;font-size:12px;color:rgba(255,255,255,0.6);text-align:center}
+
+    /* ---- زر تشغيل الموسيقى ---- */
+    .audio-btn{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,#111,#222);border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+    /* ---- استجابة ---- */
+    @media (max-width:420px){.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="container">
+    <main class="card">
+      <!-- ======= عدل هذه المعلومات فقط ======= -->
+      <section class="profile">
+        <div class="avatar">
+          <img id="avatarImg" src="https://i.imgur.com/placeholder.png" alt="صورتك">
+        </div>
+        <div class="meta">
+          <h1 class="name" id="displayName">اسمك هنا</h1>
+          <div class="sub" id="subText">وصف صغير — مثلاً: Discord • Gamer • Creator</div>
+        </div>
+      </section>
+
+      <div class="links" id="links">
+        <!-- أزرار روابط جاهزة — استبدل href وقيم النص بما تريد -->
+        <a class="link" href="#" target="_blank"><span class="label">📄 سيرتي الذاتية <span style="flex:1"></span><span class="pill">PDF</span></span></a>
+        <a class="link" href="#" target="_blank"><span class="label">🎮 ستريماتي على تويتش <span style="flex:1"></span><span class="pill">Twitch</span></span></a>
+        <a class="link" href="#" target="_blank"><span class="label">💬 دعنا نتكلم (ديسكورد) <span style="flex:1"></span><span class="pill">Discord</span></span></a>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+        <div class="footer">✦ صفحتي الشخصية — صممتها بنفسي</div>
+        <button class="audio-btn" id="audioBtn">▶ تشغيل</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ======= سكربت بسيط للتعديل السهل ======= -->
+  <script>
+    /*
+      كيفية التخصيص السريع:
+      - غير صورة الملف الشخصي: عدّل src في المتغير avatarSrc
+      - غير الاسم والوصف: عدل displayName و subText
+      - أضف أو حرر الروابط في مصفوفة linksData
+      ثم احفظ الملف وفتحه في المتصفح أو ارفعه على استضافة.
+    */
+
+    const avatarSrc = 'https://i.imgur.com/placeholder.png'
+    const displayName = 'EMMA MOONA'
+    const subText = 'Instagram & WhatsApp'
+
+    const linksData = [
+      {label: 'Instagram', href: 'https://www.instagram.com/x8__f0?igsh=MTB2b2oxbGdqeHduZQ==', tag: 'IG'},
+      {label: 'WhatsApp', href: 'https://wa.me/17059078981', tag: 'Chat'}
+    ];
+
+    // تطبيق التعديلات على الصفحة
+    document.getElementById('avatarImg').src = avatarSrc;
+    document.getElementById('displayName').textContent = displayName;
+    document.getElementById('subText').textContent = subText;
+
+    const linksEl = document.getElementById('links');
+    linksEl.innerHTML = '';
+    linksData.forEach(l => {
+      const a = document.createElement('a');
+      a.className = 'link';
+      a.href = l.href;
+      a.target = '_blank';
+      a.innerHTML = `<span class='label'>${l.label}<span style='flex:1'></span><span class='pill'>${l.tag||''}</span></span>`;
+      linksEl.appendChild(a);
+    });
+
+    // تشغيل الموسيقى (متصفح قد يمنع التشغيل التلقائي)
+    let audio;
+    try{
+      audio = new Audio(''); // ضع رابط ملف MP3 هنا إن أردت
+    }catch(e){audio=null}
+    const audioBtn = document.getElementById('audioBtn');
+    audioBtn.addEventListener('click', ()=>{
+      if(!audio || !audio.src){ alert('لم يتم وضع رابط ملف صوتي — افتح الكود وعدله.'); return }
+      if(audio.paused){ audio.play(); audioBtn.textContent='⏸ إيقاف' } else { audio.pause(); audioBtn.textContent='▶ تشغيل' }
+    });
+
+  </script>
+</body>
+</html>
